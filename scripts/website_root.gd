@@ -17,3 +17,16 @@ func _on_background_button_pressed() -> void:
 		return
 	current_index = (current_index + 1) % backgrounds.size()
 	bg_rect.texture = backgrounds[current_index]
+
+
+func _on_front_room_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/front_room_1.tscn")
+
+func _on_back_room_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/back_room_1.tscn")
+
+func _on_left_room_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/left_room_1.tscn")
+
+func _on_right_room_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/right_room_1.tscn")

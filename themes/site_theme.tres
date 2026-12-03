@@ -1,10 +1,14 @@
 [gd_resource type="Theme" format=3 uid="uid://wxxaqgfg200u"]
 
+[ext_resource type="FontFile" uid="uid://ccvfip0vdgql8" path="res://assets/fonts/Pixel.ttf" id="1_hkdw1"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3jq0"]
 bg_color = Color(0, 0.6964128, 0.6119042, 1)
 
 [resource]
+default_font = ExtResource("1_hkdw1")
 TooltipLabel/colors/font_color = Color(0.8745098, 0.09411765, 0.8745098, 1)
 TooltipLabel/colors/font_outline_color = Color(0, 0, 0.72156864, 1)
 TooltipLabel/colors/font_shadow_color = Color(0.8862745, 0, 0, 0)
+TooltipLabel/fonts/font = ExtResource("1_hkdw1")
 TooltipPanel/styles/panel = SubResource("StyleBoxFlat_k3jq0")

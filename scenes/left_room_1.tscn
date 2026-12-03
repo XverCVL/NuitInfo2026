@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://cj7avdo2j2acu"]
+
+[ext_resource type="Script" uid="uid://7c450slxtmlc" path="res://scenes/left_room_1.gd" id="1_m4swb"]
+[ext_resource type="FontFile" uid="uid://d37vtsnysixan" path="res://assets/fonts/Minecraft.ttf" id="2_uw4qn"]
+
+[sub_resource type="Gradient" id="Gradient_uuqnl"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.7149449, 2.0575897e-06, 5.7756904e-07, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_m4swb"]
+gradient = SubResource("Gradient_uuqnl")
+
+[node name="left_room_1" type="Control" unique_id=1073166271]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m4swb")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1183239826]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 27.0
+offset_bottom = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture1D_m4swb")
+
+[node name="BackButton" type="Button" parent="." unique_id=364857568]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 525.0
+offset_right = 625.0
+offset_bottom = 625.0
+text = "|
+|
+v"
+
+[node name="tempRecognize" type="Label" parent="." unique_id=1921771360]
+layout_mode = 0
+offset_left = 386.0
+offset_top = 167.0
+offset_right = 782.0
+offset_bottom = 367.0
+theme_override_fonts/font = ExtResource("2_uw4qn")
+theme_override_font_sizes/font_size = 32
+text = "LEFT ROOM NUMBER 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
