@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://nx0ehuu3ympm"]
+
+[ext_resource type="Script" uid="uid://37p03luxjsc1" path="res://website_root.gd" id="1_ig7tw"]
+
+[node name="WebsiteRoot" type="Control" unique_id=1220216522]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=166736706]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=649335415]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=901720107]
+layout_mode = 2
+text = "Welcome to my Site"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1435569324]
+layout_mode = 2
+text = "Built with Godot"
+horizontal_alignment = 1
+
+[node name="ActionButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2129597440]
+layout_mode = 2
+text = "Visit Github"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/ActionButton" to="." method="_on_action_button_pressed"]
