@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://corf8n11y7vaq"]
+
+[ext_resource type="Script" uid="uid://b3b6jytln6qst" path="res://scripts/about.gd" id="1_23fuk"]
+[ext_resource type="Script" uid="uid://bo330jabkqyqc" path="res://scripts/paddle.gd" id="2_23fuk"]
+[ext_resource type="Script" uid="uid://mouw0s6fvpf5" path="res://scripts/ball.gd" id="3_23fuk"]
+[ext_resource type="PackedScene" uid="uid://tdkw3csuc0qj" path="res://scenes/slot_machine_ui.tscn" id="4_lloox"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4q2eq"]
+size = Vector2(120, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_il3li"]
+radius = 9.0
+
+[node name="AboutPage" type="Control" unique_id=894460858]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_23fuk")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=19656149]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackButton" type="Button" parent="." unique_id=682675917 groups=["destructible", "switchable"]]
+layout_mode = 0
+offset_right = 145.0
+offset_bottom = 51.0
+text = "Back Button"
+
+[node name="Paddle" type="CharacterBody2D" parent="." unique_id=1979864448]
+position = Vector2(576, 580)
+script = ExtResource("2_23fuk")
+
+[node name="PaddleVisual" type="ColorRect" parent="Paddle" unique_id=616907344]
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 60.0
+offset_bottom = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paddle" unique_id=479422161]
+shape = SubResource("RectangleShape2D_4q2eq")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=1097270041]
+script = ExtResource("3_23fuk")
+
+[node name="BallVisual" type="Node2D" parent="Ball" unique_id=326096128]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=2100232057]
+shape = SubResource("CircleShape2D_il3li")
+
+[node name="SlotMachineUI" parent="." unique_id=975705841 instance=ExtResource("4_lloox")]
+layout_mode = 0
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://nx0ehuu3ympm"]
+
+[ext_resource type="Theme" uid="uid://wxxaqgfg200u" path="res://themes/site_theme.tres" id="1_jyhfs"]
+[ext_resource type="Script" uid="uid://37p03luxjsc1" path="res://scripts/website_root.gd" id="2_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://dpws0kkhwp334" path="res://assets/Untitled Diagram.webp" id="3_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://ilrxr7jvh865" path="res://assets/TMDB.svg" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://tdkw3csuc0qj" path="res://scenes/slot_machine_ui.tscn" id="5_tbgi4"]
+
+[node name="WebsiteRoot" type="Control" unique_id=1220216522]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jyhfs")
+script = ExtResource("2_jyhfs")
+backgrounds = Array[Texture2D]([ExtResource("3_jyhfs"), ExtResource("4_jyhfs")])
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2113675593]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 27.0
+offset_bottom = 209.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_jyhfs")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=901720107 groups=["switchable"]]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 275.0
+offset_right = 464.0
+offset_bottom = 317.0
+theme_override_colors/font_color = Color(1, 0.12156863, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Welcome to my Site"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="." unique_id=1435569324 groups=["switchable"]]
+layout_mode = 0
+offset_left = 887.0
+offset_top = 267.0
+offset_right = 1013.0
+offset_bottom = 290.0
+text = "Built with Godot"
+horizontal_alignment = 1
+
+[node name="ActionButton" type="Button" parent="." unique_id=2129597440 groups=["switchable"]]
+layout_mode = 0
+offset_left = 459.0
+offset_top = 460.0
+offset_right = 557.0
+offset_bottom = 491.0
+text = "Visit Github"
+
+[node name="AboutButton" type="Button" parent="." unique_id=1185222288 groups=["switchable"]]
+layout_mode = 0
+offset_left = 642.0
+offset_top = 408.0
+offset_right = 762.0
+offset_bottom = 439.0
+tooltip_text = "C'est pour changer la page"
+text = "To About Page"
+
+[node name="Background Button" type="Button" parent="." unique_id=1574433922 groups=["switchable"]]
+layout_mode = 0
+offset_left = 522.0
+offset_top = 238.0
+offset_right = 688.0
+offset_bottom = 269.0
+text = "Change BackGround"
+
+[node name="SlotMachineUI" parent="." unique_id=975705841 instance=ExtResource("5_tbgi4")]
+layout_mode = 0
+
+[connection signal="pressed" from="ActionButton" to="." method="_on_action_button_pressed"]
+[connection signal="pressed" from="AboutButton" to="." method="_on_about_button_pressed"]
+[connection signal="pressed" from="Background Button" to="." method="_on_background_button_pressed"]
