@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cs1ahp3cqkfro" path="res://scripts/blackjack.gd" id="1_3frkl"]
 [ext_resource type="Texture2D" uid="uid://tg8uwq17ls2" path="res://assets/images/table_jeu.png" id="2_kvb06"]
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="3_vyxl8"]
 
 [node name="Blackjack" type="Control" unique_id=1804769101]
 layout_mode = 3
@@ -103,5 +104,8 @@ text = "Stand"
 [node name="PlayAgainButton" type="Button" parent="ControlsBar" unique_id=1869503758]
 layout_mode = 2
 text = "Play again"
+
+[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("3_vyxl8")]
+message = "Bienvenue à la table de BlackJack. Le but du jeu est d'obtenir un score inférieur à 21 mais plus grand que celui du croupier. Un As et un dix ou un tête remporte automatiquement la manche."
 
 [connection signal="pressed" from="TopBar/BackButton" to="." method="_on_back_button_pressed"]

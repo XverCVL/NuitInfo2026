@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="7_8aehq"]
 [ext_resource type="Texture2D" uid="uid://l8dcwc8ieltb" path="res://assets/images/fleche.png" id="7_tsq7u"]
 [ext_resource type="Texture2D" uid="uid://dj23geejmu4d6" path="res://assets/images/fleche2.png" id="8_prhnm"]
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="10_8aehq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vyx5i"]
 texture = ExtResource("5_rxsak")
@@ -164,6 +165,9 @@ scale = Vector2(-1, -1)
 pivot_offset = Vector2(37.5, 50)
 theme_override_styles/normal = SubResource("StyleBoxTexture_glsmu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_phvbg")
+
+[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("10_8aehq")]
+message = "Bienvenu au 2nd étage du musée. Vous y trouverez des salles de jeux pour une machine à bonus (ou malus) et une table de BlackJack."
 
 [connection signal="pressed" from="VBoxContainer3Buttons/ActionButton" to="." method="_on_action_button_pressed"]
 [connection signal="pressed" from="VBoxContainer3Buttons/AboutButton" to="." method="_on_about_button_pressed"]

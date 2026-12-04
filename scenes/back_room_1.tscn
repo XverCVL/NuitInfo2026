@@ -7,10 +7,14 @@
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="4_pc25k"]
 [ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="5_cfcrn"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_kxyyq"]
+
 [ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="6_20o3q"]
 [ext_resource type="Texture2D" uid="uid://b3a4i2deu36h7" path="res://assets/images/bancMedical.png" id="6_kxyyq"]
 [ext_resource type="Texture2D" uid="uid://dttsmhs6styw3" path="res://assets/images/crispr.png" id="8_p2cuc"]
 [ext_resource type="Texture2D" uid="uid://2murh2b2xi21" path="res://assets/images/protese_robotique.png" id="10_cfcrn"]
+
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="6_kxyyq"]
+
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
 texture = ExtResource("4_pc25k")
@@ -142,5 +146,8 @@ texture = ExtResource("6_20o3q")
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_g63jl")
+
+[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("6_kxyyq")]
+message = "Cette salle comporte des innovations dans le milieu de la médecine, permettant des améliorations dans l'administration des soins ou l'accomodation à une vie"
 
 [connection signal="pressed" from="WorldController/BackButton" to="." method="_on_back_button_pressed"]

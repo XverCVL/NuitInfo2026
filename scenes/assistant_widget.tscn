@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://h5hpimrmdbaa"]
+
+[ext_resource type="Script" uid="uid://dnyf72qkd4tum" path="res://scripts/assistant_widget.gd" id="1_hm11w"]
+
+[node name="AssistantWidget" type="CanvasLayer" unique_id=261697359]
+script = ExtResource("1_hm11w")
