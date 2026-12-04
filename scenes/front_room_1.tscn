@@ -10,8 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="8_uu0qt"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="9_rhdsg"]
 [ext_resource type="Texture2D" uid="uid://bxxdfxl8qvos5" path="res://assets/images/switch.png" id="10_rhdsg"]
-[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="10_rhdsg"]
-
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="11_liv0i"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya3wv"]
 
@@ -174,6 +173,6 @@ offset_right = 40.0
 offset_bottom = 31.0
 grow_horizontal = 2
 text = "Breakout"
-script = ExtResource("10_rhdsg")
+script = ExtResource("11_liv0i")
 
 [connection signal="pressed" from="World/BackButton" to="." method="_on_back_button_pressed"]
