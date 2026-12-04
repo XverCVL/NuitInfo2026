@@ -6,16 +6,13 @@
 [ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="4_ikt7f"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_oi5jc"]
 [ext_resource type="Texture2D" uid="uid://dw8yhyqlnlig4" path="res://assets/images/dyson.png" id="6_124rc"]
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="6_oi5jc"]
 [ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="7_lwiyu"]
 [ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="8_ikt7f"]
 [ext_resource type="Texture2D" uid="uid://b5n8yqjvbjnh" path="res://assets/images/telescope.png" id="9_lwiyu"]
 [ext_resource type="Texture2D" uid="uid://ckxl85nasxah6" path="res://assets/images/spacex.png" id="10_ikt7f"]
 [ext_resource type="Texture2D" uid="uid://x2ige6l4v8m" path="res://assets/images/jupiter.png" id="11_nfoip"]
-
-[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="6_oi5jc"]
-
-[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="6_oi5jc"]
-
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="13_6pt34"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
 texture = ExtResource("4_g8h4u")
@@ -137,7 +134,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_lwssv")
 
-
 [node name="BreakoutButton" type="Button" parent="." unique_id=1635328796 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = 5
@@ -150,9 +146,8 @@ grow_horizontal = 2
 text = "Breakout"
 script = ExtResource("6_oi5jc")
 
-[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("6_oi5jc")]
+[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("13_6pt34")]
 message = "L'humanité est partie à la conquête de l'espace et en voici quelques accomplissements.
 "
-
 
 [connection signal="pressed" from="World/BackButton" to="." method="_on_back_button_pressed"]

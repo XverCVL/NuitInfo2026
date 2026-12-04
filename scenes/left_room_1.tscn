@@ -5,16 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="4_ne31k"]
 [ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="4_tj0vs"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_1qkin"]
-
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="6_1qkin"]
 [ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="6_d8v3e"]
 [ext_resource type="Texture2D" uid="uid://1bhgb6s3lkks" path="res://assets/images/portal.png" id="6_ypiwv"]
 [ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="7_d5ity"]
 [ext_resource type="Texture2D" uid="uid://cvc7x2j8d5hik" path="res://assets/images/terminator.png" id="9_hti43"]
 [ext_resource type="Texture2D" uid="uid://biqm40cf7atjy" path="res://assets/images/trumpRobot.png" id="10_tj0vs"]
-[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="6_1qkin"]
-
-[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="6_1qkin"]
-
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="12_d8v3e"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
 texture = ExtResource("4_ne31k")
@@ -134,7 +131,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_cv21k")
 
-
 [node name="BreakoutButton" type="Button" parent="." unique_id=1732642175 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = 5
@@ -147,8 +143,7 @@ grow_horizontal = 2
 text = "Breakout"
 script = ExtResource("6_1qkin")
 
-[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("6_1qkin")]
+[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("12_d8v3e")]
 message = "Cette salle comporte des objets technologiques tout droit venu du futur."
-
 
 [connection signal="pressed" from="WorldController/BackButton" to="." method="_on_back_button_pressed"]
