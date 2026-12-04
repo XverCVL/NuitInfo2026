@@ -2,6 +2,18 @@
 
 [ext_resource type="Script" uid="uid://cs1ahp3cqkfro" path="res://scripts/blackjack.gd" id="1_3frkl"]
 [ext_resource type="Texture2D" uid="uid://tg8uwq17ls2" path="res://assets/images/table_jeu.png" id="2_kvb06"]
+[ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="3_4fu0r"]
+[ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="4_f2nv2"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ien6h"]
+texture = ExtResource("3_4fu0r")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_w24wm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qkl2l"]
+texture = ExtResource("4_f2nv2")
+region_rect = Rect2(8, 15, 15, 10)
 
 [node name="Blackjack" type="Control" unique_id=1804769101]
 layout_mode = 3
@@ -21,6 +33,20 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_kvb06")
 
+[node name="BackButton" type="Button" parent="." unique_id=1158759953]
+layout_mode = 0
+offset_left = 1007.0
+offset_top = 507.0
+offset_right = 1067.0
+offset_bottom = 567.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ien6h")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_w24wm")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qkl2l")
+text = "
+"
+icon_alignment = 1
+expand_icon = true
+
 [node name="TopBar" type="HBoxContainer" parent="." unique_id=909552792]
 layout_mode = 1
 anchors_preset = -1
@@ -31,10 +57,6 @@ anchor_bottom = 0.04
 offset_right = 1054.4
 offset_bottom = 40.0
 alignment = 1
-
-[node name="BackButton" type="Button" parent="TopBar" unique_id=1158759953]
-layout_mode = 2
-text = "Back"
 
 [node name="StatusLabel" type="Label" parent="TopBar" unique_id=2008982825]
 layout_mode = 2
@@ -104,4 +126,4 @@ text = "Stand"
 layout_mode = 2
 text = "Play again"
 
-[connection signal="pressed" from="TopBar/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

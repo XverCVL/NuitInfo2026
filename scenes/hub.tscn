@@ -2,7 +2,6 @@
 
 [ext_resource type="Theme" uid="uid://wxxaqgfg200u" path="res://themes/site_theme.tres" id="1_w6xti"]
 [ext_resource type="Script" uid="uid://37p03luxjsc1" path="res://scripts/website_root.gd" id="2_7wvbm"]
-[ext_resource type="PackedScene" uid="uid://tdkw3csuc0qj" path="res://scenes/slot_machine_ui.tscn" id="3_bfqb0"]
 [ext_resource type="Texture2D" uid="uid://1jingvmiwc5n" path="res://assets/images/backgrounds/scene_hub1.png" id="3_hlsmc"]
 [ext_resource type="Texture2D" uid="uid://uqmtt8pmcsmi" path="res://assets/images/fleche_mieux.png" id="5_3wyi3"]
 [ext_resource type="Texture2D" uid="uid://ckopmxulhvg8h" path="res://assets/images/fleche_mieux2.png" id="6_441x5"]
@@ -86,27 +85,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_hlsmc")
 
-[node name="VBoxContainer3Buttons" type="VBoxContainer" parent="." unique_id=107550012]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -166.0
-offset_bottom = 101.0
-grow_horizontal = 0
-
-[node name="ActionButton" type="Button" parent="VBoxContainer3Buttons" unique_id=2129597440 groups=["destructible"]]
-layout_mode = 2
-text = "Visit Github"
-
-[node name="AboutButton" type="Button" parent="VBoxContainer3Buttons" unique_id=1185222288 groups=["destructible"]]
-layout_mode = 2
-tooltip_text = "C'est pour changer la page"
-text = "To About Page"
-
-[node name="SlotMachineUI" parent="." unique_id=975705841 instance=ExtResource("3_bfqb0")]
-layout_mode = 1
-
 [node name="FrontRoomButton" type="Button" parent="." unique_id=153574717 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = -1
@@ -187,8 +165,6 @@ pivot_offset = Vector2(37.5, 50)
 theme_override_styles/normal = SubResource("StyleBoxTexture_glsmu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_phvbg")
 
-[connection signal="pressed" from="VBoxContainer3Buttons/ActionButton" to="." method="_on_action_button_pressed"]
-[connection signal="pressed" from="VBoxContainer3Buttons/AboutButton" to="." method="_on_about_button_pressed"]
 [connection signal="pressed" from="FrontRoomButton" to="." method="_on_front_room_button_pressed"]
 [connection signal="pressed" from="ElevatorButton" to="." method="_on_elevator_button_pressed"]
 [connection signal="pressed" from="BackRoomButton" to="." method="_on_back_room_button_pressed"]

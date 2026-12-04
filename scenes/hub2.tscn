@@ -67,24 +67,6 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_dgeog")
 
-[node name="VBoxContainer3Buttons" type="VBoxContainer" parent="." unique_id=107550012]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -166.0
-offset_bottom = 101.0
-grow_horizontal = 0
-
-[node name="ActionButton" type="Button" parent="VBoxContainer3Buttons" unique_id=2129597440 groups=["destructible", "switchable"]]
-layout_mode = 2
-text = "Visit Github"
-
-[node name="AboutButton" type="Button" parent="VBoxContainer3Buttons" unique_id=1185222288 groups=["destructible", "switchable"]]
-layout_mode = 2
-tooltip_text = "C'est pour changer la page"
-text = "To About Page"
-
 [node name="FrontRoomButton" type="Button" parent="." unique_id=153574717 groups=["destructible", "switchable"]]
 layout_mode = 1
 anchors_preset = 5
@@ -165,8 +147,6 @@ pivot_offset = Vector2(37.5, 50)
 theme_override_styles/normal = SubResource("StyleBoxTexture_glsmu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_phvbg")
 
-[connection signal="pressed" from="VBoxContainer3Buttons/ActionButton" to="." method="_on_action_button_pressed"]
-[connection signal="pressed" from="VBoxContainer3Buttons/AboutButton" to="." method="_on_about_button_pressed"]
 [connection signal="pressed" from="FrontRoomButton" to="." method="_on_front_room_button_pressed"]
 [connection signal="pressed" from="ElevatorButton" to="." method="_on_elevator_button_pressed"]
 [connection signal="pressed" from="BackRoomButton" to="." method="_on_back_room_button_pressed"]
