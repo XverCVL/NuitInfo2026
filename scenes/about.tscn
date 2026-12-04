@@ -18,13 +18,13 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="BackButton" type="Button" parent="." unique_id=682675917 groups=["destructible", "switchable"]]
+[node name="BackButton" type="Button" parent="." unique_id=682675917 groups=["destructible"]]
 layout_mode = 0
 offset_right = 145.0
 offset_bottom = 51.0
 text = "Back Button"
 
-[node name="BreakoutButton" type="Button" parent="." unique_id=1654574988 groups=["destructible", "switchable"]]
+[node name="BreakoutButton" type="Button" parent="." unique_id=1654574988 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5

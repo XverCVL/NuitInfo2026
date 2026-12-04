@@ -3,7 +3,8 @@ extends CharacterBody2D
 @export var destructible_groups: PackedStringArray = ["destructible"]
 @export var bounce_on_protected: bool = true
 @export var respawn_delay: float = 5.0
-@export var destroy_permanently: bool = true
+@export var destroy_permanently: bool = false
+@export var respawn_paddle: bool = true
 
 @export var speed: float = 440.0
 @export var radius: float = 9.0:
@@ -27,6 +28,8 @@ extends CharacterBody2D
 
 var _direction: Vector2 = Vector2(0.35, -1.0).normalized()
 var _pending_respawns: Dictionary = {}
+var _saved_collision_layers: Dictionary = {}
+var _saved_collision_masks: Dictionary = {}
 
 func _ready() -> void:
 	visual.draw.connect(_on_visual_draw)
@@ -50,8 +53,8 @@ func _physics_process(delta: float) -> void:
 
 func reset_ball() -> void:
 	var viewport_size := get_viewport_rect().size
-	var start_x := paddle.position.x if paddle != null else viewport_size.x * 0.5
-	var start_y := paddle.position.y - 40.0 if (paddle != null and paddle.position.y > 60.0) else viewport_size.y * 0.5
+	var start_x := paddle.position.x if (paddle != null and is_instance_valid(paddle)) else viewport_size.x * 0.5
+	var start_y := paddle.position.y - 40.0 if (paddle != null and is_instance_valid(paddle) and paddle.position.y > 60.0) else viewport_size.y * 0.5
 	position = Vector2(start_x, start_y)
 
 	var launch_x := randf_range(-0.45, 0.45)
@@ -70,7 +73,11 @@ func _apply_size() -> void:
 
 func _handle_collision(collision: KinematicCollision2D) -> void:
 	var collider := collision.get_collider()
-	if collider == paddle and paddle != null:
+	if collider == paddle and paddle != null and is_instance_valid(paddle):
+		if _is_node_destructible(paddle):
+			_destroy_destructible_node(paddle)
+			return
+
 		var paddle_half_w := 60.0
 		if "paddle_width" in paddle:
 			paddle_half_w = paddle.paddle_width * 0.5
@@ -80,6 +87,8 @@ func _handle_collision(collision: KinematicCollision2D) -> void:
 		position.y = paddle.position.y - _get_paddle_half_height() - radius - 1.0
 	else:
 		_direction = _direction.bounce(collision.get_normal()).normalized()
+		if collider is Node and _is_node_destructible(collider as Node):
+			_destroy_destructible_node(collider as Node)
 
 func _check_viewport_bounds(viewport_size: Vector2) -> void:
 	var min_x := margin + radius
@@ -100,7 +109,7 @@ func _check_viewport_bounds(viewport_size: Vector2) -> void:
 		reset_ball()
 
 func _get_paddle_half_height() -> float:
-	if paddle != null and "paddle_height" in paddle:
+	if paddle != null and is_instance_valid(paddle) and "paddle_height" in paddle:
 		return paddle.paddle_height * 0.5
 	return 10.0
 
@@ -164,3 +173,75 @@ func _on_respawn_timeout(ctrl_id: int) -> void:
 		ctrl.visible = true
 		if ctrl is BaseButton:
 			(ctrl as BaseButton).disabled = false
+
+func _is_node_destructible(node: Node) -> bool:
+	if node == null or not is_instance_valid(node):
+		return false
+	for group_name: String in destructible_groups:
+		if node.is_in_group(group_name):
+			return true
+	if "destructible" in node:
+		return bool(node.get("destructible"))
+	return false
+
+func _destroy_destructible_node(node: Node) -> void:
+	if node is Control:
+		_schedule_respawn(node as Control)
+		return
+
+	if node == paddle and respawn_paddle:
+		_schedule_respawn_node(node)
+		return
+
+	if destroy_permanently:
+		if node.has_method("try_destroy"):
+			node.call("try_destroy")
+		else:
+			node.queue_free()
+	else:
+		_schedule_respawn_node(node)
+
+func _schedule_respawn_node(node: Node) -> void:
+	var node_id := node.get_instance_id()
+	if _pending_respawns.has(node_id):
+		return
+
+	_pending_respawns[node_id] = node
+	if node is CanvasItem:
+		(node as CanvasItem).visible = false
+	if node is CollisionObject2D:
+		var col_obj := node as CollisionObject2D
+		_saved_collision_layers[node_id] = col_obj.collision_layer
+		_saved_collision_masks[node_id] = col_obj.collision_mask
+		col_obj.set_deferred("collision_layer", 0)
+		col_obj.set_deferred("collision_mask", 0)
+	node.process_mode = Node.PROCESS_MODE_DISABLED
+
+	var timer := get_tree().create_timer(maxf(0.05, respawn_delay))
+	timer.timeout.connect(_on_generic_respawn_timeout.bind(node_id))
+
+func _on_generic_respawn_timeout(node_id: int) -> void:
+	if not _pending_respawns.has(node_id):
+		return
+
+	var node: Node = _pending_respawns[node_id]
+	_pending_respawns.erase(node_id)
+
+	if is_instance_valid(node) and node.is_inside_tree():
+		node.process_mode = Node.PROCESS_MODE_INHERIT
+		if node is CollisionObject2D:
+			var col_obj := node as CollisionObject2D
+			if _saved_collision_layers.has(node_id):
+				col_obj.set_deferred("collision_layer", _saved_collision_layers[node_id])
+				_saved_collision_layers.erase(node_id)
+			if _saved_collision_masks.has(node_id):
+				col_obj.set_deferred("collision_mask", _saved_collision_masks[node_id])
+				_saved_collision_masks.erase(node_id)
+		if node is CanvasItem:
+			(node as CanvasItem).visible = true
+		if "destructible" in node:
+			var current_state := bool(node.get("destructible"))
+			node.set("destructible", current_state)
+		if node == paddle and paddle != null and is_instance_valid(paddle):
+			if paddle.has_method("_sync_to_viewport"):
+				paddle.call("_sync_to_viewport", true)

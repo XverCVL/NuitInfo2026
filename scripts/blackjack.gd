@@ -1,6 +1,6 @@
 extends Control
 
-@export var back_scene_path: String = "res://scenes/main.tscn"
+@export var back_scene_path: String = "res://scenes/hub.tscn"
 @export var card_size: Vector2 = Vector2(64, 96)
 
 @onready var back_button: BaseButton = get_node_or_null("TopBar/BackButton") as BaseButton

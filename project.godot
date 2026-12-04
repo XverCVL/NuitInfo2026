@@ -15,13 +15,17 @@ run/main_scene="uid://nx0ehuu3ympm"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+DisableButtonFocus="*uid://d32w1ehyy1i71"
+ButtonShuffleState="*uid://cnadjysal1qti"
+
 [display]
 
 window/stretch/mode="canvas_items"
 
 [global_group]
 
-switchable=""
 destructible=""
 
 [physics]
