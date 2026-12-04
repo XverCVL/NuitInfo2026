@@ -8,7 +8,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="SlotMachineButton" type="Button" parent="." unique_id=1724030043 groups=["destructible", "switchable"]]
+[node name="SlotMachineButton" type="Button" parent="." unique_id=1724030043 groups=["destructible"]]
 layout_mode = 0
 offset_right = 156.0
 offset_bottom = 80.0
@@ -18,7 +18,7 @@ trigger_button_path = NodePath(".")
 result_label_path = NodePath("../SlotMachineLabel")
 background_path = NodePath("../../TextureRect")
 
-[node name="SlotMachineLabel" type="Label" parent="." unique_id=133776219 groups=["destructible", "switchable"]]
+[node name="SlotMachineLabel" type="Label" parent="." unique_id=133776219 groups=["destructible"]]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0

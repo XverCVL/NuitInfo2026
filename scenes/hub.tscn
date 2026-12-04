@@ -95,11 +95,11 @@ offset_left = -166.0
 offset_bottom = 101.0
 grow_horizontal = 0
 
-[node name="ActionButton" type="Button" parent="VBoxContainer3Buttons" unique_id=2129597440 groups=["destructible", "switchable"]]
+[node name="ActionButton" type="Button" parent="VBoxContainer3Buttons" unique_id=2129597440 groups=["destructible"]]
 layout_mode = 2
 text = "Visit Github"
 
-[node name="AboutButton" type="Button" parent="VBoxContainer3Buttons" unique_id=1185222288 groups=["destructible", "switchable"]]
+[node name="AboutButton" type="Button" parent="VBoxContainer3Buttons" unique_id=1185222288 groups=["destructible"]]
 layout_mode = 2
 tooltip_text = "C'est pour changer la page"
 text = "To About Page"
@@ -107,7 +107,7 @@ text = "To About Page"
 [node name="SlotMachineUI" parent="." unique_id=975705841 instance=ExtResource("3_bfqb0")]
 layout_mode = 1
 
-[node name="FrontRoomButton" type="Button" parent="." unique_id=153574717 groups=["destructible", "switchable"]]
+[node name="FrontRoomButton" type="Button" parent="." unique_id=153574717 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.5789931
@@ -141,7 +141,7 @@ icon_alignment = 1
 script = ExtResource("7_2hkft")
 metadata/_edit_use_anchors_ = true
 
-[node name="BackRoomButton" type="Button" parent="." unique_id=1295722668 groups=["destructible", "switchable"]]
+[node name="BackRoomButton" type="Button" parent="." unique_id=1295722668 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -156,7 +156,7 @@ grow_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_2hkft")
 theme_override_styles/hover = SubResource("StyleBoxTexture_g8h4u")
 
-[node name="LeftRoomButton" type="Button" parent="." unique_id=677606650 groups=["destructible", "switchable"]]
+[node name="LeftRoomButton" type="Button" parent="." unique_id=677606650 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -170,7 +170,7 @@ tooltip_text = "
 theme_override_styles/normal = SubResource("StyleBoxTexture_hlsmc")
 theme_override_styles/hover = SubResource("StyleBoxTexture_s6eg2")
 
-[node name="RightRoomButton" type="Button" parent="." unique_id=1450614404 groups=["destructible", "switchable"]]
+[node name="RightRoomButton" type="Button" parent="." unique_id=1450614404 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
