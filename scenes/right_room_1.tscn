@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="4_g8h4u"]
 [ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="4_ikt7f"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_oi5jc"]
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="6_oi5jc"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
 texture = ExtResource("4_g8h4u")
@@ -52,5 +53,17 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_v8wto")
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_lwssv")
+
+[node name="BreakoutButton" type="Button" parent="." unique_id=1635328796 groups=["destructible"]]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_right = 40.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Breakout"
+script = ExtResource("6_oi5jc")
 
 [connection signal="pressed" from="World/BackButton" to="." method="_on_back_button_pressed"]

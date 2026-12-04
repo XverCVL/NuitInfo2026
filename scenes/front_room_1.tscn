@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://csk0nag5fgi60" path="res://assets/images/3ds.png" id="7_cbu1c"]
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="8_uu0qt"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="9_rhdsg"]
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="10_rhdsg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya3wv"]
 
@@ -66,7 +67,7 @@ texture = ExtResource("2_cbu1c")
 script = ExtResource("3_qgcay")
 popup_layer = NodePath("../PopupLayer/Popup")
 
-[node name="BoiteVideButton" type="Button" parent="World" unique_id=1364975492 node_paths=PackedStringArray("world_controller")]
+[node name="BoiteVideButton" type="Button" parent="World" unique_id=1364975492 node_paths=PackedStringArray("world_controller") groups=["destructible"]]
 anchors_preset = -1
 offset_left = 281.0
 offset_top = 313.0
@@ -89,7 +90,7 @@ position = Vector2(40, 135)
 scale = Vector2(2, 2)
 texture = ExtResource("4_l3b1a")
 
-[node name="3ds" type="Button" parent="World" unique_id=297148856 node_paths=PackedStringArray("world_controller")]
+[node name="3ds" type="Button" parent="World" unique_id=297148856 node_paths=PackedStringArray("world_controller") groups=["destructible"]]
 anchors_preset = -1
 offset_left = 784.0
 offset_top = 318.0
@@ -134,5 +135,17 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_v8wto")
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qgcay")
+
+[node name="BreakoutButton" type="Button" parent="." unique_id=1445303196 groups=["destructible"]]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_right = 40.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Breakout"
+script = ExtResource("10_rhdsg")
 
 [connection signal="pressed" from="World/BackButton" to="." method="_on_back_button_pressed"]
