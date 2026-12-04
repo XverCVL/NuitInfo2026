@@ -1,8 +1,20 @@
 [gd_scene format=3 uid="uid://bia5l0onmheg7"]
 
 [ext_resource type="Script" uid="uid://uuivr6ilocxb" path="res://scripts/right_room_1.gd" id="1_5h3ag"]
-[ext_resource type="FontFile" path="res://assets/fonts/Minecraft.ttf" id="2_cx4t2"]
-[ext_resource type="Texture2D" uid="uid://cxb6cvknmxjdc" path="res://assets/images/scene.png" id="2_ikq3v"]
+[ext_resource type="Texture2D" uid="uid://ds6jqnac4chjb" path="res://assets/images/backgrounds/scene_piece_blue.png" id="2_g8h4u"]
+[ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="4_g8h4u"]
+[ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="4_ikt7f"]
+[ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_oi5jc"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
+texture = ExtResource("4_g8h4u")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v8wto"]
+texture = ExtResource("5_oi5jc")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lwssv"]
 
 [node name="right_room_1" type="Control" unique_id=991679862]
 layout_mode = 3
@@ -13,35 +25,32 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5h3ag")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1249553814]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1126809070]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_ikq3v")
+texture = ExtResource("2_g8h4u")
 
-[node name="BackButton" type="Button" parent="." unique_id=2113455393 groups=["destructible", "switchable"]]
-layout_mode = 0
-offset_left = 550.0
-offset_top = 525.0
-offset_right = 625.0
-offset_bottom = 625.0
-text = "|
-|
-v"
+[node name="World" type="Node2D" parent="." unique_id=1540985763 node_paths=PackedStringArray("popup_layer")]
+script = ExtResource("4_ikt7f")
+popup_layer = NodePath("../PopupLayer/Popup")
 
-[node name="tempRecognize" type="Label" parent="." unique_id=1881799494]
-layout_mode = 0
-offset_left = 386.0
-offset_top = 167.0
-offset_right = 782.0
-offset_bottom = 367.0
-theme_override_fonts/font = ExtResource("2_cx4t2")
-theme_override_font_sizes/font_size = 32
-text = "RIGHT ROOM NUMBER 1"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="BackButton" type="Button" parent="World" unique_id=1646431343 groups=["destructible", "switchable"]]
+offset_left = 540.0
+offset_top = 550.0
+offset_right = 615.0
+offset_bottom = 650.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_33jy4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v8wto")
 
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[node name="PopupLayer" type="CanvasLayer" parent="." unique_id=1414177840]
+
+[node name="Popup" type="PanelContainer" parent="PopupLayer" unique_id=1345964775]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_lwssv")
+
+[connection signal="pressed" from="World/BackButton" to="." method="_on_back_button_pressed"]

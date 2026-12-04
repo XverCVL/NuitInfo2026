@@ -6,7 +6,6 @@ extends Node2D
 @export_range(1.0, 5.0, 0.1) var focus_scale: float = 2.0
 @export var animation_duration: float = 0.5
 @export var popup_transition_duration: float = 0.5
-@export var instantDisNode:Node;
 var popup_tween: Tween
 
 @export_group("Popup")

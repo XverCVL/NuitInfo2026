@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://btakrm5vwn7v7"]
 
 [ext_resource type="Script" uid="uid://dfs0ejfotiu47" path="res://scripts/front_room_1.gd" id="1_vcp76"]
-[ext_resource type="Texture2D" uid="uid://cxb6cvknmxjdc" path="res://assets/images/scene.png" id="2_f0wwi"]
+[ext_resource type="Texture2D" uid="uid://cs6guhwnbj3ku" path="res://assets/images/backgrounds/scene_piece_green.png" id="2_cbu1c"]
 [ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="3_qgcay"]
 [ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="4_l3b1a"]
 [ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="5_l3b1a"]
 [ext_resource type="Texture2D" uid="uid://cpxnb77wtcym2" path="res://assets/images/boite_vide.png" id="5_qgcay"]
 [ext_resource type="Texture2D" uid="uid://csk0nag5fgi60" path="res://assets/images/3ds.png" id="7_cbu1c"]
+[ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="8_uu0qt"]
+[ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="9_rhdsg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya3wv"]
 
@@ -32,6 +34,14 @@ region = Rect2(4, 5, 23, 20)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ojbai"]
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
+texture = ExtResource("8_uu0qt")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v8wto"]
+texture = ExtResource("9_rhdsg")
+region_rect = Rect2(8, 15, 15, 10)
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qgcay"]
 
 [node name="FrontRoom1" type="Control" unique_id=1676082100]
@@ -50,17 +60,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_f0wwi")
+texture = ExtResource("2_cbu1c")
 
 [node name="World" type="Node2D" parent="." unique_id=452236448 node_paths=PackedStringArray("popup_layer")]
 script = ExtResource("3_qgcay")
 popup_layer = NodePath("../PopupLayer/Popup")
 
 [node name="BoiteVideButton" type="Button" parent="World" unique_id=1364975492 node_paths=PackedStringArray("world_controller")]
-offset_left = 274.0
-offset_top = 255.0
-offset_right = 354.0
-offset_bottom = 335.0
+anchors_preset = -1
+offset_left = 281.0
+offset_top = 313.0
+offset_right = 361.0
+offset_bottom = 393.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ya3wv")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_p437m")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_kid2r")
@@ -79,10 +90,11 @@ scale = Vector2(2, 2)
 texture = ExtResource("4_l3b1a")
 
 [node name="3ds" type="Button" parent="World" unique_id=297148856 node_paths=PackedStringArray("world_controller")]
-offset_left = 715.0
-offset_top = 265.0
-offset_right = 795.0
-offset_bottom = 345.0
+anchors_preset = -1
+offset_left = 784.0
+offset_top = 318.0
+offset_right = 864.0
+offset_bottom = 398.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_cuvmq")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_i4xk4")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_aeiuh")
@@ -101,14 +113,20 @@ position = Vector2(39, 130)
 scale = Vector2(2, 2)
 texture = ExtResource("4_l3b1a")
 
-[node name="BackButton" type="Button" parent="World" unique_id=1102245807 groups=["destructible", "switchable"]]
-offset_left = 550.0
-offset_top = 525.0
-offset_right = 625.0
-offset_bottom = 625.0
-text = "|
-|
-v"
+[node name="BackButton" type="Button" parent="World" unique_id=1938245060 groups=["destructible", "switchable"]]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 540.0
+offset_top = 550.0
+offset_right = 615.0
+offset_bottom = 650.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_33jy4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_v8wto")
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=695256803]
 

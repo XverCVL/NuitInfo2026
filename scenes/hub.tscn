@@ -2,8 +2,14 @@
 
 [ext_resource type="Theme" uid="uid://wxxaqgfg200u" path="res://themes/site_theme.tres" id="1_w6xti"]
 [ext_resource type="Script" uid="uid://37p03luxjsc1" path="res://scripts/website_root.gd" id="2_7wvbm"]
-[ext_resource type="Texture2D" uid="uid://cxb6cvknmxjdc" path="res://assets/images/scene.png" id="3_7wvbm"]
 [ext_resource type="PackedScene" uid="uid://tdkw3csuc0qj" path="res://scenes/slot_machine_ui.tscn" id="3_bfqb0"]
+[ext_resource type="Texture2D" uid="uid://1jingvmiwc5n" path="res://assets/images/backgrounds/scene_hub1.png" id="3_hlsmc"]
+[ext_resource type="Texture2D" uid="uid://uqmtt8pmcsmi" path="res://assets/images/fleche_mieux.png" id="5_3wyi3"]
+[ext_resource type="Texture2D" uid="uid://ckopmxulhvg8h" path="res://assets/images/fleche_mieux2.png" id="6_441x5"]
+[ext_resource type="Script" uid="uid://dt7vlkvdougpe" path="res://scenes/elevator_button.gd" id="7_2hkft"]
+[ext_resource type="Texture2D" uid="uid://l8dcwc8ieltb" path="res://assets/images/fleche.png" id="7_441x5"]
+[ext_resource type="Texture2D" uid="uid://dj23geejmu4d6" path="res://assets/images/fleche2.png" id="8_2hkft"]
+[ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="8_4oyfp"]
 
 [sub_resource type="Gradient" id="Gradient_jyhfs"]
 offsets = PackedFloat32Array(1)
@@ -19,6 +25,47 @@ colors = PackedColorArray(0.6522269, 2.7675183e-06, 4.3317675e-07, 1)
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_207ij"]
 gradient = SubResource("Gradient_tbgi4")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vyx5i"]
+texture = ExtResource("5_3wyi3")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yvhja"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gxlg"]
+texture = ExtResource("6_441x5")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0bh5f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g05wh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2hkft"]
+texture = ExtResource("8_4oyfp")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lcd1r"]
+load_path = "res://.godot/imported/fleche_bas2.png-cf6fd9c9e0c87cb782968d2495e6a813.ctex"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_g8h4u"]
+texture = SubResource("CompressedTexture2D_lcd1r")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hlsmc"]
+texture = ExtResource("7_441x5")
+region_rect = Rect2(5, 7, 19, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s6eg2"]
+texture = ExtResource("8_2hkft")
+region_rect = Rect2(5, 7, 19, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_glsmu"]
+texture = ExtResource("7_441x5")
+region_rect = Rect2(5, 7, 19, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phvbg"]
+texture = ExtResource("8_2hkft")
+region_rect = Rect2(5, 7, 19, 15)
+
 [node name="Hub" type="Control" unique_id=1220216522]
 layout_mode = 3
 anchors_preset = 15
@@ -30,14 +77,14 @@ theme = ExtResource("1_w6xti")
 script = ExtResource("2_7wvbm")
 backgrounds = Array[Texture2D]([SubResource("GradientTexture1D_sv4oo"), SubResource("GradientTexture1D_207ij")])
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=2113675593]
+[node name="background" type="TextureRect" parent="." unique_id=2113675593]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_7wvbm")
+texture = ExtResource("3_hlsmc")
 
 [node name="VBoxContainer3Buttons" type="VBoxContainer" parent="." unique_id=107550012]
 layout_mode = 1
@@ -62,16 +109,37 @@ layout_mode = 1
 
 [node name="FrontRoomButton" type="Button" parent="." unique_id=153574717 groups=["destructible", "switchable"]]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -37.5
-offset_right = 37.5
-offset_bottom = 100.0
+anchors_preset = -1
+anchor_left = 0.5789931
+anchor_top = 0.55401236
+anchor_right = 0.6440972
+anchor_bottom = 0.7083333
 grow_horizontal = 2
-text = "^
-|
-|"
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_vyx5i")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yvhja")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3gxlg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0bh5f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g05wh")
+icon_alignment = 1
+
+[node name="ElevatorButton" type="Button" parent="." unique_id=1967187143 groups=["destructible", "switchable"]]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32725695
+anchor_top = 0.55401236
+anchor_right = 0.3923611
+anchor_bottom = 0.7083333
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_vyx5i")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yvhja")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3gxlg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0bh5f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g05wh")
+icon_alignment = 1
+script = ExtResource("7_2hkft")
+metadata/_edit_use_anchors_ = true
 
 [node name="BackRoomButton" type="Button" parent="." unique_id=1295722668 groups=["destructible", "switchable"]]
 layout_mode = 1
@@ -85,23 +153,22 @@ offset_top = -100.0
 offset_right = 37.5
 grow_horizontal = 2
 grow_vertical = 0
-text = "|
-|
-v"
+theme_override_styles/normal = SubResource("StyleBoxTexture_2hkft")
+theme_override_styles/hover = SubResource("StyleBoxTexture_g8h4u")
 
 [node name="LeftRoomButton" type="Button" parent="." unique_id=677606650 groups=["destructible", "switchable"]]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_top = -50.0
+offset_top = 116.0
 offset_right = 75.0
-offset_bottom = 50.0
+offset_bottom = 216.0
 grow_vertical = 2
 tooltip_text = "
 "
-text = "< - - -
-"
+theme_override_styles/normal = SubResource("StyleBoxTexture_hlsmc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_s6eg2")
 
 [node name="RightRoomButton" type="Button" parent="." unique_id=1450614404 groups=["destructible", "switchable"]]
 layout_mode = 1
@@ -111,15 +178,19 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = -75.0
-offset_top = -50.0
-offset_bottom = 50.0
+offset_top = 116.0
+offset_bottom = 216.0
 grow_horizontal = 0
 grow_vertical = 2
-text = "- - - >"
+scale = Vector2(-1, -1)
+pivot_offset = Vector2(37.5, 50)
+theme_override_styles/normal = SubResource("StyleBoxTexture_glsmu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_phvbg")
 
 [connection signal="pressed" from="VBoxContainer3Buttons/ActionButton" to="." method="_on_action_button_pressed"]
 [connection signal="pressed" from="VBoxContainer3Buttons/AboutButton" to="." method="_on_about_button_pressed"]
 [connection signal="pressed" from="FrontRoomButton" to="." method="_on_front_room_button_pressed"]
+[connection signal="pressed" from="ElevatorButton" to="." method="_on_elevator_button_pressed"]
 [connection signal="pressed" from="BackRoomButton" to="." method="_on_back_room_button_pressed"]
 [connection signal="pressed" from="LeftRoomButton" to="." method="_on_left_room_button_pressed"]
 [connection signal="pressed" from="RightRoomButton" to="." method="_on_right_room_button_pressed"]

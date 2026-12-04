@@ -30,3 +30,6 @@ func _on_left_room_button_pressed() -> void:
 
 func _on_right_room_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/right_room_1.tscn")
+
+func _on_elevator_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/hub2.tscn")

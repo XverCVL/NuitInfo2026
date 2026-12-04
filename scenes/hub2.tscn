@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://cymnh4a7fe824"]
+
+[ext_resource type="Theme" uid="uid://wxxaqgfg200u" path="res://themes/site_theme.tres" id="1_bky32"]
+[ext_resource type="Script" uid="uid://cjxo3vlxfqsq4" path="res://scenes/hub_2.gd" id="2_dgeog"]
+[ext_resource type="Texture2D" uid="uid://c2sohu6axplgv" path="res://assets/images/backgrounds/scene_hub2.png" id="3_dgeog"]
+[ext_resource type="Texture2D" uid="uid://uqmtt8pmcsmi" path="res://assets/images/fleche_mieux.png" id="5_rxsak"]
+[ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="6_5etk6"]
+[ext_resource type="Texture2D" uid="uid://ckopmxulhvg8h" path="res://assets/images/fleche_mieux2.png" id="6_q1bbr"]
+[ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="7_8aehq"]
+[ext_resource type="Texture2D" uid="uid://l8dcwc8ieltb" path="res://assets/images/fleche.png" id="7_tsq7u"]
+[ext_resource type="Texture2D" uid="uid://dj23geejmu4d6" path="res://assets/images/fleche2.png" id="8_prhnm"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vyx5i"]
+texture = ExtResource("5_rxsak")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yvhja"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3gxlg"]
+texture = ExtResource("6_q1bbr")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0bh5f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g05wh"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2hkft"]
+texture = ExtResource("6_5etk6")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bky32"]
+texture = ExtResource("7_8aehq")
+region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hlsmc"]
+texture = ExtResource("7_tsq7u")
+region_rect = Rect2(5, 7, 19, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s6eg2"]
+texture = ExtResource("8_prhnm")
+region_rect = Rect2(5, 7, 19, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_glsmu"]
+texture = ExtResource("7_tsq7u")
+region_rect = Rect2(5, 7, 19, 15)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phvbg"]
+texture = ExtResource("8_prhnm")
+region_rect = Rect2(5, 7, 19, 15)
+
+[node name="Hub" type="Control" unique_id=1220216522]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_bky32")
+script = ExtResource("2_dgeog")
+
+[node name="background" type="TextureRect" parent="." unique_id=2113675593]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_dgeog")
+
+[node name="VBoxContainer3Buttons" type="VBoxContainer" parent="." unique_id=107550012]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -166.0
+offset_bottom = 101.0
+grow_horizontal = 0
+
+[node name="ActionButton" type="Button" parent="VBoxContainer3Buttons" unique_id=2129597440 groups=["destructible", "switchable"]]
+layout_mode = 2
+text = "Visit Github"
+
+[node name="AboutButton" type="Button" parent="VBoxContainer3Buttons" unique_id=1185222288 groups=["destructible", "switchable"]]
+layout_mode = 2
+tooltip_text = "C'est pour changer la page"
+text = "To About Page"
+
+[node name="FrontRoomButton" type="Button" parent="." unique_id=153574717 groups=["destructible", "switchable"]]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 91.0
+offset_top = 359.0
+offset_right = 166.0
+offset_bottom = 459.0
+grow_horizontal = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_vyx5i")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yvhja")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3gxlg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0bh5f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g05wh")
+icon_alignment = 1
+
+[node name="ElevatorButton" type="Button" parent="." unique_id=1854005067 groups=["destructible", "switchable"]]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -199.0
+offset_top = 359.0
+offset_right = -124.0
+offset_bottom = 459.0
+grow_horizontal = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_vyx5i")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yvhja")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3gxlg")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_0bh5f")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_g05wh")
+icon_alignment = 1
+
+[node name="BackRoomButton" type="Button" parent="." unique_id=1295722668 groups=["destructible", "switchable"]]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -37.5
+offset_top = -100.0
+offset_right = 37.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_2hkft")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bky32")
+
+[node name="LeftRoomButton" type="Button" parent="." unique_id=677606650 groups=["destructible", "switchable"]]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 116.0
+offset_right = 75.0
+offset_bottom = 216.0
+grow_vertical = 2
+tooltip_text = "
+"
+theme_override_styles/normal = SubResource("StyleBoxTexture_hlsmc")
+theme_override_styles/hover = SubResource("StyleBoxTexture_s6eg2")
+
+[node name="RightRoomButton" type="Button" parent="." unique_id=1450614404 groups=["destructible", "switchable"]]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = 116.0
+offset_bottom = 216.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(-1, -1)
+pivot_offset = Vector2(37.5, 50)
+theme_override_styles/normal = SubResource("StyleBoxTexture_glsmu")
+theme_override_styles/hover = SubResource("StyleBoxTexture_phvbg")
+
+[connection signal="pressed" from="VBoxContainer3Buttons/ActionButton" to="." method="_on_action_button_pressed"]
+[connection signal="pressed" from="VBoxContainer3Buttons/AboutButton" to="." method="_on_about_button_pressed"]
+[connection signal="pressed" from="FrontRoomButton" to="." method="_on_front_room_button_pressed"]
+[connection signal="pressed" from="ElevatorButton" to="." method="_on_elevator_button_pressed"]
+[connection signal="pressed" from="BackRoomButton" to="." method="_on_back_room_button_pressed"]
+[connection signal="pressed" from="LeftRoomButton" to="." method="_on_left_room_button_pressed"]
+[connection signal="pressed" from="RightRoomButton" to="." method="_on_right_room_button_pressed"]
