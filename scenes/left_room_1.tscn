@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="7_d5ity"]
 [ext_resource type="Texture2D" uid="uid://cvc7x2j8d5hik" path="res://assets/images/terminator.png" id="9_hti43"]
 [ext_resource type="Texture2D" uid="uid://biqm40cf7atjy" path="res://assets/images/trumpRobot.png" id="10_tj0vs"]
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="6_1qkin"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
 texture = ExtResource("4_ne31k")
@@ -128,5 +129,17 @@ world_controller = NodePath("..")
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_cv21k")
+
+[node name="BreakoutButton" type="Button" parent="." unique_id=1732642175 groups=["destructible"]]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_right = 40.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Breakout"
+script = ExtResource("6_1qkin")
 
 [connection signal="pressed" from="WorldController/BackButton" to="." method="_on_back_button_pressed"]

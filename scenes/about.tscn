@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://corf8n11y7vaq"]
 
 [ext_resource type="Script" uid="uid://b3b6jytln6qst" path="res://scripts/about.gd" id="1_23fuk"]
-[ext_resource type="PackedScene" uid="uid://vrox0b6em0tt" path="res://scenes/breakout.tscn" id="3_23fuk"]
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="2_lloox"]
 [ext_resource type="PackedScene" uid="uid://tdkw3csuc0qj" path="res://scenes/slot_machine_ui.tscn" id="4_lloox"]
 
 [node name="AboutPage" type="Control" unique_id=894460858]
@@ -18,13 +18,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="BackButton" type="Button" parent="." unique_id=682675917 groups=["destructible"]]
-layout_mode = 0
-offset_right = 145.0
-offset_bottom = 51.0
-text = "Back Button"
-
-[node name="BreakoutButton" type="Button" parent="." unique_id=1654574988 groups=["destructible"]]
+[node name="BreakoutButton" type="Button" parent="." unique_id=1356721235 groups=["destructible"]]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -34,12 +28,15 @@ offset_right = 40.0
 offset_bottom = 31.0
 grow_horizontal = 2
 text = "Breakout"
+script = ExtResource("2_lloox")
+
+[node name="BackButton" type="Button" parent="." unique_id=682675917 groups=["destructible"]]
+layout_mode = 0
+offset_right = 145.0
+offset_bottom = 51.0
+text = "Back Button"
 
 [node name="SlotMachineUI" parent="." unique_id=975705841 instance=ExtResource("4_lloox")]
 layout_mode = 0
 
-[node name="Breakout" parent="." unique_id=1078643999 instance=ExtResource("3_23fuk")]
-layout_mode = 0
-
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="BreakoutButton" to="." method="_on_breakout_button_pressed"]

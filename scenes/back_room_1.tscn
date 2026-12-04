@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://t7m70q0d7q85" path="res://scripts/back_room_1.gd" id="1_1dpan"]
 [ext_resource type="Texture2D" uid="uid://djmh0fky0kb65" path="res://assets/images/backgrounds/scene_piece_violet.png" id="2_pc25k"]
 [ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="3_14ph5"]
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="3_kxyyq"]
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="4_pc25k"]
 [ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="5_cfcrn"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_kxyyq"]
@@ -57,12 +58,24 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_pc25k")
 
+[node name="BreakoutButton" type="Button" parent="." unique_id=482312491 groups=["destructible"]]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_right = 40.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Breakout"
+script = ExtResource("3_kxyyq")
+
 [node name="WorldController" type="Node2D" parent="." unique_id=1350528028 node_paths=PackedStringArray("popup_layer")]
 script = ExtResource("3_14ph5")
 popup_layer = NodePath("../PopupLayer/Popup")
 metadata/_custom_type_script = "uid://b1jgh02jdiqmq"
 
-[node name="BackButton" type="Button" parent="WorldController" unique_id=2125439596]
+[node name="BackButton" type="Button" parent="WorldController" unique_id=2125439596 groups=["destructible"]]
 offset_left = 540.0
 offset_top = 550.0
 offset_right = 615.0
