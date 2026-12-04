@@ -67,11 +67,10 @@ script = ExtResource("3_qgcay")
 popup_layer = NodePath("../PopupLayer/Popup")
 
 [node name="BoiteVideButton" type="Button" parent="World" unique_id=1364975492 node_paths=PackedStringArray("world_controller")]
-anchors_preset = -1
-offset_left = 281.0
-offset_top = 313.0
-offset_right = 361.0
-offset_bottom = 393.0
+offset_left = 287.0
+offset_top = 296.0
+offset_right = 367.0
+offset_bottom = 376.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_ya3wv")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_p437m")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_kid2r")
@@ -90,11 +89,10 @@ scale = Vector2(2, 2)
 texture = ExtResource("4_l3b1a")
 
 [node name="3ds" type="Button" parent="World" unique_id=297148856 node_paths=PackedStringArray("world_controller")]
-anchors_preset = -1
-offset_left = 784.0
-offset_top = 318.0
-offset_right = 864.0
-offset_bottom = 398.0
+offset_left = 770.0
+offset_top = 304.0
+offset_right = 850.0
+offset_bottom = 384.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_cuvmq")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_i4xk4")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_aeiuh")
