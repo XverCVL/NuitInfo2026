@@ -19,7 +19,7 @@ config/icon="res://icon.svg"
 
 DisableButtonFocus="*uid://d32w1ehyy1i71"
 ButtonShuffleState="*uid://cnadjysal1qti"
-AssistantSettings="*uid://d24x2sm85gw0h"
+AssistantSettings="uid://d24x2sm85gw0h"
 
 [display]
 
