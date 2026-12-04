@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://l8dcwc8ieltb" path="res://assets/images/fleche.png" id="7_441x5"]
 [ext_resource type="Texture2D" uid="uid://dj23geejmu4d6" path="res://assets/images/fleche2.png" id="8_2hkft"]
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="8_4oyfp"]
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="11_lcd1r"]
 
 [sub_resource type="Gradient" id="Gradient_jyhfs"]
 offsets = PackedFloat32Array(1)
@@ -164,6 +165,10 @@ scale = Vector2(-1, -1)
 pivot_offset = Vector2(37.5, 50)
 theme_override_styles/normal = SubResource("StyleBoxTexture_glsmu")
 theme_override_styles/hover = SubResource("StyleBoxTexture_phvbg")
+
+[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("11_lcd1r")]
+message = "Bienvenue au 1er étage du musée. Ici vous pouvez accéder aux différentes expositions à thèmes ou monter au second étage pour participer à des activités de divertissements.
+N'hésitez pas à tous casser dans les salles à thèmes avec le casse_brique."
 
 [connection signal="pressed" from="FrontRoomButton" to="." method="_on_front_room_button_pressed"]
 [connection signal="pressed" from="ElevatorButton" to="." method="_on_elevator_button_pressed"]

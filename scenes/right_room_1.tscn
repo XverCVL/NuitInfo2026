@@ -5,7 +5,17 @@
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="4_g8h4u"]
 [ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="4_ikt7f"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_oi5jc"]
+[ext_resource type="Texture2D" uid="uid://dw8yhyqlnlig4" path="res://assets/images/dyson.png" id="6_124rc"]
+[ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="7_lwiyu"]
+[ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="8_ikt7f"]
+[ext_resource type="Texture2D" uid="uid://b5n8yqjvbjnh" path="res://assets/images/telescope.png" id="9_lwiyu"]
+[ext_resource type="Texture2D" uid="uid://ckxl85nasxah6" path="res://assets/images/spacex.png" id="10_ikt7f"]
+[ext_resource type="Texture2D" uid="uid://x2ige6l4v8m" path="res://assets/images/jupiter.png" id="11_nfoip"]
+
 [ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="6_oi5jc"]
+
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="6_oi5jc"]
+
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
 texture = ExtResource("4_g8h4u")
@@ -14,6 +24,24 @@ region_rect = Rect2(8, 15, 15, 10)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v8wto"]
 texture = ExtResource("5_oi5jc")
 region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_il3li"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rciu5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2mjcl"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hxtuf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sy7gv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rjerm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lwiyu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ikt7f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nfoip"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lwssv"]
 
@@ -47,12 +75,68 @@ offset_bottom = 650.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_33jy4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_v8wto")
 
+[node name="DysonButton" type="Button" parent="World" unique_id=697115664 node_paths=PackedStringArray("world_controller") groups=["destructible"]]
+offset_left = 499.0
+offset_top = 232.0
+offset_right = 659.0
+offset_bottom = 392.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_il3li")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rciu5")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2mjcl")
+icon = ExtResource("6_124rc")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_lwiyu")
+info_text = "Une sphère de Dyson est une mégastructure entourant une étoile pour capter la quasi-totalité de son énergie. L'idée a été formulée en 1960 par le physicien Freeman Dyson pour imaginer comment une civilisation très avancée pouvait répondre à des besoins énergétiques gigantesques. La sphère de Dyson sert à capter l'énergie d'une étoile, ce qui a donné accès à une puissance qui était jusqu'alors inimaginable. Grâce à ce gigantesque réseau de capteurs orbitaux, l'intégralité du rayonnement stellaire est convertie et redistribuée sans la moindre perte dans l'espace. Cette maîtrise énergétique absolue a ouvert la voie à des prouesses technologiques colossales, comme le voyage interstellaire à grande échelle ou l'alimentation d'infrastructures planétaires entières."
+world_controller = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/DysonButton" unique_id=85895384]
+position = Vector2(79, 195)
+scale = Vector2(2, 2)
+texture = ExtResource("8_ikt7f")
+
+[node name="TelescopeButton" type="Button" parent="World" unique_id=872436502 node_paths=PackedStringArray("world_controller") groups=["destructible"]]
+offset_left = 261.0
+offset_top = 316.0
+offset_right = 441.0
+offset_bottom = 496.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hxtuf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_sy7gv")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_rjerm")
+icon = ExtResource("9_lwiyu")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_lwiyu")
+info_text = "Depuis 2006, les téléscopes ont connu de nombreuses évolutions technologiques, permettant d'augmenter considérablement le nombre d'exoplanètes qui ont pu être observées et recensées, via des missions comme CoRoT (2006), Kepler (2009) et TESS (2018). De plus, ils permettent maintenant aussi d'analyser la composition de l'atmosphère des planètes observées, avec le téléscope James Webb (2021). Des satellites équipés de téléscopes ont aussi permis une cartographie en 3D de notre galaxie."
+world_controller = NodePath("..")
+
+[node name="FuseeButton" type="Button" parent="World" unique_id=109872218 node_paths=PackedStringArray("world_controller") groups=["destructible"]]
+offset_left = 720.0
+offset_top = 172.0
+offset_right = 880.0
+offset_bottom = 512.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lwiyu")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ikt7f")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_nfoip")
+icon = ExtResource("10_ikt7f")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("7_lwiyu")
+info_text = "SpaceX est une entreprise spécialisée dans l'astronautique et le vol spatial. Elle s'est imposée dans le paysage du voyage spatial notamment grâce au développement de fusées réutilisables. Alors que les fusées étaient autrefois conçues pour un usage unique, SpaceX a réussi l'exploit de faire décoller et atterrir de façon régulière le premier module de sa fusée Falcon 9. Cela permet des coûts de fonctionnement réduits. Son objectif est maintenant de développer une fusée complètement réutilisable afin d'ouvrir des voies de circulation pérènnes entre la Terre et la Lune, et même la Terre et Mars."
+world_controller = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="World" unique_id=1616833008 groups=["destructible"]]
+position = Vector2(342.00003, 81)
+scale = Vector2(5, 5)
+texture = ExtResource("11_nfoip")
+
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=1414177840]
 
 [node name="Popup" type="PanelContainer" parent="PopupLayer" unique_id=1345964775]
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_lwssv")
+
 
 [node name="BreakoutButton" type="Button" parent="." unique_id=1635328796 groups=["destructible"]]
 layout_mode = 1
@@ -65,5 +149,10 @@ offset_bottom = 31.0
 grow_horizontal = 2
 text = "Breakout"
 script = ExtResource("6_oi5jc")
+
+[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("6_oi5jc")]
+message = "L'humanité est partie à la conquête de l'espace et en voici quelques accomplissements.
+"
+
 
 [connection signal="pressed" from="World/BackButton" to="." method="_on_back_button_pressed"]
