@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://vrox0b6em0tt"]
+
+[ext_resource type="Script" uid="uid://bo330jabkqyqc" path="res://scripts/paddle.gd" id="1_1ss1h"]
+[ext_resource type="Script" uid="uid://mouw0s6fvpf5" path="res://scripts/ball.gd" id="2_ku2j4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4q2eq"]
+size = Vector2(120, 20)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_il3li"]
+radius = 9.0
+
+[node name="Breakout" type="Control" unique_id=1078643999]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Paddle" type="CharacterBody2D" parent="." unique_id=1253522398]
+position = Vector2(576, 580)
+script = ExtResource("1_1ss1h")
+
+[node name="PaddleVisual" type="ColorRect" parent="Paddle" unique_id=1234209089]
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 60.0
+offset_bottom = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Paddle" unique_id=601433649]
+shape = SubResource("RectangleShape2D_4q2eq")
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=483825124]
+script = ExtResource("2_ku2j4")
+
+[node name="BallVisual" type="Node2D" parent="Ball" unique_id=2131857889]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1704720300]
+shape = SubResource("CircleShape2D_il3li")
