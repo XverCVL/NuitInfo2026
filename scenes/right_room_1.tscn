@@ -84,7 +84,7 @@ icon = ExtResource("6_124rc")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("7_lwiyu")
-info_text = "Une sphère de Dyson est une mégastructure entourant une étoile pour capter la quasi-totalité de son énergie. L'idée a été formulée en 1960 par le physicien Freeman Dyson pour imaginer comment une civilisation très avancée pouvait répondre à des besoins énergétiques gigantesques. La sphère de Dyson sert à capter l'énergie d'une étoile, ce qui a donné accès à une puissance qui était jusqu'alors inimaginable. Grâce à ce gigantesque réseau de capteurs orbitaux, l'intégralité du rayonnement stellaire est convertie et redistribuée sans la moindre perte dans l'espace. Cette maîtrise énergétique absolue a ouvert la voie à des prouesses technologiques colossales, comme le voyage interstellaire à grande échelle ou l'alimentation d'infrastructures planétaires entières."
+info_text = "Imaginée en 1960 par le physicien Freeman Dyson pour répondre aux besoins énergétiques d'une civilisation très avancée, une sphère de Dyson est une mégastructure entourant une étoile afin de capter la quasi-totalité de son rayonnement. Grâce à un vaste réseau de capteurs orbitaux qui convertit et redistribue cette énergie colossale, elle rend possibles des avancées majeures comme l'alimentation d'infrastructures planétaires ou le voyage interstellaire à grande échelle."
 world_controller = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="World/DysonButton" unique_id=85895384]

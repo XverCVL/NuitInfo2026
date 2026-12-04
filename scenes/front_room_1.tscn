@@ -9,12 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://csk0nag5fgi60" path="res://assets/images/3ds.png" id="7_cbu1c"]
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="8_uu0qt"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="9_rhdsg"]
-
-[ext_resource type="Texture2D" uid="uid://bxxdfxl8qvos5" path="res://assets/images/switch.png" id="10_rhdsg"]
-[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="11_liv0i"]
-
+[ext_resource type="Texture2D" uid="uid://bxxdfxl8qvos5" path="res://assets/images/switch.png" id="10_imwj8"]
 [ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="10_rhdsg"]
-
+[ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="11_liv0i"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya3wv"]
 
@@ -93,7 +90,7 @@ icon = SubResource("AtlasTexture_i4xk4")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("5_l3b1a")
-info_text = "En 2028 , Sony a décidé d'arreter de produire des jeux vidéo en physique . Cela a déjà commencé en 2026 avec la sortie de GTA VI en format uniquement dématérialisé , les boites de jeux contenant uniquement des codes de téléchargements ."
+info_text = "Inaugurées lors de la sortie de GTA VI le 19 novembre 2026, les pochettes vides — vendues 80 € avec un simple code de téléchargement — ont suscité une vive polémique face à la disparition du support physique. Ce tournant a mis fin à l'occasion, au prêt, à la collection et à la propriété réelle des jeux, les exposant à un risque de disparition, tout en offrant aux éditeurs un monopole sur les prix et en générant un gaspillage écologique de plastique."
 world_controller = NodePath("..")
 
 [node name="Piedestal" type="Sprite2D" parent="World/BoiteVideButton" unique_id=2057910502 groups=["destructible", "switchable"]]
@@ -116,7 +113,7 @@ icon = ExtResource("7_cbu1c")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("5_l3b1a")
-info_text = "La Nintendo 3DS (ニンテンドー3DS, Nintendō 3DS?) est une console portable de huitième génération développée par Nintendo, ayant pour particularité un affichage en 3D autostéréoscopique (sans lunettes). La Nintendo 3DS succède à la Nintendo DS, et est rétrocompatible avec les logiciels de cette dernière. Elle est disponible au lancement sous deux coloris : Bleu Lagon et Noir Cosmos[4]. Ses principaux concurrents sont la PlayStation Vita de Sony et le marché du smartphone.
+info_text = "La Nintendo 3DS est une console portable de Nintendo dotée d'un affichage en 3D sans lunettes. Elle offrait des fonctions sociales nomades (StreetPass et SpotPass) ainsi que des jeux en réalité augmentée grâce à ses caméras et capteurs de mouvement. Vendue à environ 75,94 millions d'exemplaires avant l'arrêt de sa production en septembre 2020, elle a aussi été utilisée hors du jeu vidéo, notamment comme audioguide au musée du Louvre jusqu'en 2025 et pour des logiciels liés à la vision.
 "
 world_controller = NodePath("..")
 
@@ -148,11 +145,11 @@ offset_bottom = 430.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_iakbf")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_rhdsg")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_liv0i")
-icon = ExtResource("10_rhdsg")
+icon = ExtResource("10_imwj8")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("5_l3b1a")
-info_text = "switch"
+info_text = "La Nintendo Switch est la première console hybride de Nintendo, produite de 2017 à 2027 et sortie mondialement le 3 mars 2017 pour succéder à la Wii U. Grâce à sa station d'accueil et ses manettes détachables (Joy-Con) à détection de mouvements, elle permet de jouer aussi bien sur téléviseur qu'en mode portable, seul ou à deux, sans interrompre sa partie. Écoulée à 157,20 millions d'unités (au 30 septembre 2026) et déclinée en plusieurs modèles, elle a relancé Nintendo face à la concurrence et attiré de nombreux jeux indépendants ainsi que de gros portages jouables en mobilité."
 world_controller = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="World/switch" unique_id=278848248]
@@ -166,7 +163,6 @@ texture = ExtResource("4_l3b1a")
 offset_right = 40.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_qgcay")
-
 
 [node name="BreakoutButton" type="Button" parent="." unique_id=1445303196 groups=["destructible"]]
 layout_mode = 1
@@ -182,6 +178,5 @@ script = ExtResource("11_liv0i")
 
 [node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("10_rhdsg")]
 message = "Ici sont présentées des objets de divertissements aidant à maintenir un bien-être psychologique."
-
 
 [connection signal="pressed" from="World/BackButton" to="." method="_on_back_button_pressed"]

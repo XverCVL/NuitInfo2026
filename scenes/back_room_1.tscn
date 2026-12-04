@@ -7,14 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="4_pc25k"]
 [ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="5_cfcrn"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_kxyyq"]
-
 [ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="6_20o3q"]
-[ext_resource type="Texture2D" uid="uid://b3a4i2deu36h7" path="res://assets/images/bancMedical.png" id="6_kxyyq"]
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="6_kxyyq"]
+[ext_resource type="Texture2D" uid="uid://b3a4i2deu36h7" path="res://assets/images/bancMedical.png" id="7_lrdhq"]
 [ext_resource type="Texture2D" uid="uid://dttsmhs6styw3" path="res://assets/images/crispr.png" id="8_p2cuc"]
 [ext_resource type="Texture2D" uid="uid://2murh2b2xi21" path="res://assets/images/protese_robotique.png" id="10_cfcrn"]
-
-[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="6_kxyyq"]
-
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
 texture = ExtResource("4_pc25k")
@@ -88,18 +85,18 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_33jy4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_v8wto")
 
 [node name="BancMed" type="Button" parent="WorldController" unique_id=1948362209 node_paths=PackedStringArray("world_controller")]
-offset_left = 265.0
-offset_top = 319.0
-offset_right = 585.0
-offset_bottom = 479.0
+offset_left = 330.0
+offset_top = 360.0
+offset_right = 650.0
+offset_bottom = 520.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_ya3wv")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_p437m")
 theme_override_styles/hover = SubResource("StyleBoxTexture_kid2r")
-icon = ExtResource("6_kxyyq")
+icon = ExtResource("7_lrdhq")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("5_cfcrn")
-info_text = "Il y a un humain dedans ..."
+info_text = "À l'horizon 2040, la convergence entre la médecine régénérative, l'intelligence artificielle et la bio-impression donne naissance à des cuves médicales autonomes capables de diagnostiquer et de traiter presque toutes les pathologies. Véritable synthèse de la médecine moderne, ce dispositif permet de passer d'une médecine qui répare par étapes à une régénération globale, rapide et non invasive du corps humain."
 world_controller = NodePath("..")
 
 [node name="CrispR" type="Button" parent="WorldController" unique_id=582798272 node_paths=PackedStringArray("world_controller")]
@@ -114,6 +111,7 @@ icon = ExtResource("8_p2cuc")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("5_cfcrn")
+info_text = "CRISPR-Cas9 est un outil d'édition génétique de haute précision qui agit comme des « ciseaux moléculaires » capables de couper l'ADN à un endroit très précis pour corriger, désactiver ou modifier un gène défectueux. Il a transformé la médecine en permettant d'envisager de traiter des maladies génétiques directement à leur source plutôt que de n'en soulager que les symptômes."
 world_controller = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldController/CrispR" unique_id=50722955]
@@ -133,6 +131,7 @@ icon = ExtResource("10_cfcrn")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("5_cfcrn")
+info_text = "Avant les années 2000, les prothèses étaient soit contrôlées par le mouvement d'une autre partie du corps, soit limitées à un ou deux mouvements peu précis grâce à des servomoteurs. Dans les années qui ont suivi, la miniaturisation des dispositifs et les évolutions technologiques ont permis de concevoir des prothèses bien plus précises et évoluées, offrant un contrôle fin des doigts et, plus récemment, un retour sensoriel. Dans les années à venir, elles sont encore appelées à évoluer grâce à l'intégration de l'intelligence artificielle, qui pourrait affiner ces retours sensoriels et améliorer leur adaptation en apprenant les habitudes du porteur."
 world_controller = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldController/Protese" unique_id=8320069]

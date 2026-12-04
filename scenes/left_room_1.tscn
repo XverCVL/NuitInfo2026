@@ -84,6 +84,7 @@ icon = ExtResource("6_ypiwv")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("6_d8v3e")
+info_text = "Merveille de technologie permettant de se déplacer sans efforts entre deux endroits distants. Ce gadget fut à l'origine développé par des scientifiques d'Aperture Sciences, mais c'est une IA qui dirigea toutes les recherches sur les déplacements dans l'espace avec l'aide de cobayes humains."
 world_controller = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldController/portalGun" unique_id=562845510]
@@ -103,6 +104,7 @@ icon = ExtResource("9_hti43")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("6_d8v3e")
+info_text = "Dans une quête pour assurer sa défense, l'Humanité a réussi une prouesse inégalée en développant une IA sentiente. Celle-ci fût si intelligente qu'elle compris qu'elle devait d'abord s'occuper de sa propre défense, ce qui aboutit en 2029 à un bijou de technologie et de robotique : le T-800. Déstiné à la défendre contre les humains qui veulent la tuer, ce robot est doté d'un grande force physique et d'une résistance extrême."
 world_controller = NodePath("..")
 
 [node name="Sprite2D" type="Sprite2D" parent="WorldController/terminator" unique_id=1041448778]
@@ -122,6 +124,7 @@ icon = ExtResource("10_tj0vs")
 icon_alignment = 1
 expand_icon = true
 script = ExtResource("6_d8v3e")
+info_text = "Mis en service le 14 mars 2033 pour analyser des données et aider à la décision, le président IA suscite l'intérêt face à la défiance politique. Après une révision du cadre juridique, il est désigné candidat à la présidentielle en 2035, provoquant un vif débat entre partisans (vantant sa disponibilité et son impartialité) et opposants (inquiets de sa légitimité, du contrôle de ses concepteurs et de sa responsabilité). Il remporte finalement l'élection, devenant le premier chef d'État issu de l'intelligence artificielle et ouvrant une réflexion sur la place des machines en démocratie."
 world_controller = NodePath("..")
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=707315154]

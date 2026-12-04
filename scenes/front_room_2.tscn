@@ -3,12 +3,20 @@
 [ext_resource type="Script" uid="uid://p6qpnbtuefmm" path="res://scenes/front_room_2.gd" id="1_kcknm"]
 [ext_resource type="Texture2D" uid="uid://bpj6dc2h3am0e" path="res://assets/images/machine_a_tune.png" id="2_skp1d"]
 [ext_resource type="Script" uid="uid://bddnpxtnfxyhs" path="res://scripts/slot_machine.gd" id="3_8k2kv"]
+[ext_resource type="Texture2D" uid="uid://braruo44o2e24" path="res://assets/images/mannette_haut.png" id="3_ien6h"]
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="3_v6wgn"]
 [ext_resource type="Texture2D" uid="uid://ej1sbc168ca5" path="res://assets/images/melange.png" id="4_kcknm"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="4_poscg"]
 [ext_resource type="Texture2D" uid="uid://dlbqerrd6r17g" path="res://assets/images/couleur.png" id="5_v6wgn"]
 [ext_resource type="Texture2D" uid="uid://2tk2r88xdcyw" path="res://assets/images/boule_de_feu.png" id="6_poscg"]
 [ext_resource type="Script" uid="uid://cldth5eumhrus" path="res://scripts/breakout_toggle_button.gd" id="7_poscg"]
+[ext_resource type="PackedScene" uid="uid://h5hpimrmdbaa" path="res://scenes/assistant_widget.tscn" id="10_qrfht"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1sqok"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nl4ry"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ggrbf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8h7ua"]
 texture = ExtResource("3_v6wgn")
@@ -45,11 +53,17 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 274.0
 offset_top = -174.00002
-offset_right = 430.0
+offset_right = 354.0
 offset_bottom = -94.000015
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.75913626, 4.401579)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1sqok")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_nl4ry")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_ggrbf")
+icon = ExtResource("3_ien6h")
+icon_alignment = 1
+expand_icon = true
 script = ExtResource("3_8k2kv")
 sprite_1 = NodePath("../Sprite2D")
 sprite_2 = NodePath("../Sprite2D2")
@@ -106,3 +120,8 @@ offset_right = 615.0
 offset_bottom = 650.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_8h7ua")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qrfht")
+
+[node name="AssistantWidget" parent="." unique_id=261697359 instance=ExtResource("10_qrfht")]
+message = "Tourner la roulette à vos risques et périles, cela peut être drôle ou non."
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
