@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="4_ne31k"]
 [ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="4_tj0vs"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="5_1qkin"]
+[ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="6_d8v3e"]
+[ext_resource type="Texture2D" uid="uid://1bhgb6s3lkks" path="res://assets/images/portal.png" id="6_ypiwv"]
+[ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="7_d5ity"]
+[ext_resource type="Texture2D" uid="uid://cvc7x2j8d5hik" path="res://assets/images/terminator.png" id="9_hti43"]
+[ext_resource type="Texture2D" uid="uid://biqm40cf7atjy" path="res://assets/images/trumpRobot.png" id="10_tj0vs"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_33jy4"]
 texture = ExtResource("4_ne31k")
@@ -13,6 +18,24 @@ region_rect = Rect2(8, 15, 15, 10)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v8wto"]
 texture = ExtResource("5_1qkin")
 region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya3wv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p437m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kid2r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ty6ip"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_68bym"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cuvmq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i4xk4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aeiuh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mrdy2"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cv21k"]
 
@@ -34,8 +57,9 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_ne31k")
 
-[node name="WorldController" type="Node2D" parent="." unique_id=405870591]
+[node name="WorldController" type="Node2D" parent="." unique_id=405870591 node_paths=PackedStringArray("popup_layer")]
 script = ExtResource("4_tj0vs")
+popup_layer = NodePath("../PopupLayer/Popup")
 metadata/_custom_type_script = "uid://b1jgh02jdiqmq"
 
 [node name="BackButton" type="Button" parent="WorldController" unique_id=1973501474]
@@ -45,6 +69,58 @@ offset_right = 615.0
 offset_bottom = 650.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_33jy4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_v8wto")
+
+[node name="portalGun" type="Button" parent="WorldController" unique_id=1663723589 node_paths=PackedStringArray("world_controller")]
+offset_left = 298.0
+offset_top = 307.0
+offset_right = 378.0
+offset_bottom = 387.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ya3wv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_p437m")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kid2r")
+icon = ExtResource("6_ypiwv")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_d8v3e")
+world_controller = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldController/portalGun" unique_id=562845510]
+position = Vector2(40, 136)
+scale = Vector2(2, 2)
+texture = ExtResource("7_d5ity")
+
+[node name="terminator" type="Button" parent="WorldController" unique_id=1751117581 node_paths=PackedStringArray("world_controller")]
+offset_left = 752.0
+offset_top = 323.0
+offset_right = 832.0
+offset_bottom = 403.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ty6ip")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_68bym")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cuvmq")
+icon = ExtResource("9_hti43")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_d8v3e")
+world_controller = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="WorldController/terminator" unique_id=1041448778]
+position = Vector2(43, 138)
+scale = Vector2(2, 2)
+texture = ExtResource("7_d5ity")
+
+[node name="presidentIA" type="Button" parent="WorldController" unique_id=1993476451 node_paths=PackedStringArray("world_controller")]
+offset_left = 483.0
+offset_top = 263.0
+offset_right = 643.0
+offset_bottom = 583.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_i4xk4")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_aeiuh")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mrdy2")
+icon = ExtResource("10_tj0vs")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("6_d8v3e")
+world_controller = NodePath("..")
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=707315154]
 

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://csk0nag5fgi60" path="res://assets/images/3ds.png" id="7_cbu1c"]
 [ext_resource type="Texture2D" uid="uid://du3mak2f8roa3" path="res://assets/images/fleche_bas.png" id="8_uu0qt"]
 [ext_resource type="Texture2D" uid="uid://b8e7k6pf1rxtp" path="res://assets/images/fleche_bas2.png" id="9_rhdsg"]
+[ext_resource type="Texture2D" uid="uid://bxxdfxl8qvos5" path="res://assets/images/switch.png" id="10_rhdsg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya3wv"]
 
@@ -41,6 +42,12 @@ region_rect = Rect2(8, 15, 15, 10)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v8wto"]
 texture = ExtResource("9_rhdsg")
 region_rect = Rect2(8, 15, 15, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iakbf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rhdsg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_liv0i"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qgcay"]
 
@@ -125,6 +132,26 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_33jy4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_v8wto")
+
+[node name="switch" type="Button" parent="World" unique_id=1367457715 node_paths=PackedStringArray("world_controller")]
+offset_left = 520.0
+offset_top = 350.0
+offset_right = 600.0
+offset_bottom = 430.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_iakbf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_rhdsg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_liv0i")
+icon = ExtResource("10_rhdsg")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_l3b1a")
+info_text = "switch"
+world_controller = NodePath("..")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/switch" unique_id=278848248]
+position = Vector2(39, 114)
+scale = Vector2(2, 2)
+texture = ExtResource("4_l3b1a")
 
 [node name="PopupLayer" type="CanvasLayer" parent="." unique_id=695256803]
 

@@ -23,9 +23,11 @@ ButtonShuffleState="*uid://cnadjysal1qti"
 [display]
 
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep_width"
 
 [global_group]
 
+switchable=""
 destructible=""
 
 [physics]
