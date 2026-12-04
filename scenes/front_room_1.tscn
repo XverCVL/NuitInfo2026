@@ -1,14 +1,38 @@
 [gd_scene format=3 uid="uid://btakrm5vwn7v7"]
 
-[ext_resource type="Script" uid="uid://dfs0ejfotiu47" path="res://scenes/front_room_1.gd" id="1_vcp76"]
-[ext_resource type="FontFile" uid="uid://d37vtsnysixan" path="res://assets/fonts/Minecraft.ttf" id="2_7xjdv"]
+[ext_resource type="Script" uid="uid://dfs0ejfotiu47" path="res://scripts/front_room_1.gd" id="1_vcp76"]
+[ext_resource type="Texture2D" uid="uid://cxb6cvknmxjdc" path="res://assets/images/scene.png" id="2_f0wwi"]
+[ext_resource type="Script" uid="uid://b1jgh02jdiqmq" path="res://scripts/WorldController.gd" id="3_qgcay"]
+[ext_resource type="Texture2D" uid="uid://u884eescq7h0" path="res://assets/images/piedestal.png" id="4_l3b1a"]
+[ext_resource type="Script" uid="uid://hlu40jqv1d5p" path="res://scripts/fenetreContextuelleButton.gd" id="5_l3b1a"]
+[ext_resource type="Texture2D" uid="uid://cpxnb77wtcym2" path="res://assets/images/boite_vide.png" id="5_qgcay"]
+[ext_resource type="Texture2D" uid="uid://csk0nag5fgi60" path="res://assets/images/3ds.png" id="7_cbu1c"]
 
-[sub_resource type="Gradient" id="Gradient_sugp2"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.7149449, 2.0575897e-06, 5.7756904e-07, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ya3wv"]
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_6splp"]
-gradient = SubResource("Gradient_sugp2")
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p437m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kid2r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_68bym"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ty6ip"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i4xk4"]
+atlas = ExtResource("5_qgcay")
+region = Rect2(4, 5, 23, 20)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cuvmq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i4xk4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aeiuh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mrdy2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ojbai"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qgcay"]
 
 [node name="FrontRoom1" type="Control" unique_id=1676082100]
 layout_mode = 3
@@ -24,14 +48,60 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 27.0
-offset_bottom = 209.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_6splp")
+texture = ExtResource("2_f0wwi")
 
-[node name="BackButton" type="Button" parent="." unique_id=1102245807]
-layout_mode = 0
+[node name="World" type="Node2D" parent="." unique_id=452236448 node_paths=PackedStringArray("popup_layer")]
+script = ExtResource("3_qgcay")
+popup_layer = NodePath("../PopupLayer/Popup")
+
+[node name="BoiteVideButton" type="Button" parent="World" unique_id=1364975492 node_paths=PackedStringArray("world_controller")]
+offset_left = 274.0
+offset_top = 255.0
+offset_right = 354.0
+offset_bottom = 335.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ya3wv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_p437m")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_kid2r")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_68bym")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ty6ip")
+icon = SubResource("AtlasTexture_i4xk4")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_l3b1a")
+info_text = "En 2028 , Sony a décidé d'arreter de produire des jeux vidéo en physique . Cela a déjà commencé en 2026 avec la sortie de GTA VI en format uniquement dématérialisé , les boites de jeux contenant uniquement des codes de téléchargements ."
+world_controller = NodePath("..")
+
+[node name="Piedestal" type="Sprite2D" parent="World/BoiteVideButton" unique_id=2057910502 groups=["destructible", "switchable"]]
+position = Vector2(40, 135)
+scale = Vector2(2, 2)
+texture = ExtResource("4_l3b1a")
+
+[node name="3ds" type="Button" parent="World" unique_id=297148856 node_paths=PackedStringArray("world_controller")]
+offset_left = 715.0
+offset_top = 265.0
+offset_right = 795.0
+offset_bottom = 345.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_cuvmq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_i4xk4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_aeiuh")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_mrdy2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ojbai")
+icon = ExtResource("7_cbu1c")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("5_l3b1a")
+info_text = "La Nintendo 3DS (ニンテンドー3DS, Nintendō 3DS?) est une console portable de huitième génération développée par Nintendo, ayant pour particularité un affichage en 3D autostéréoscopique (sans lunettes). La Nintendo 3DS succède à la Nintendo DS, et est rétrocompatible avec les logiciels de cette dernière. Elle est disponible au lancement sous deux coloris : Bleu Lagon et Noir Cosmos[4]. Ses principaux concurrents sont la PlayStation Vita de Sony et le marché du smartphone.
+"
+world_controller = NodePath("..")
+
+[node name="Piedestal2" type="Sprite2D" parent="World/3ds" unique_id=778250006 groups=["destructible", "switchable"]]
+position = Vector2(39, 130)
+scale = Vector2(2, 2)
+texture = ExtResource("4_l3b1a")
+
+[node name="BackButton" type="Button" parent="World" unique_id=1102245807 groups=["destructible", "switchable"]]
 offset_left = 550.0
 offset_top = 525.0
 offset_right = 625.0
@@ -40,16 +110,11 @@ text = "|
 |
 v"
 
-[node name="tempRecognize" type="Label" parent="." unique_id=119896355]
-layout_mode = 0
-offset_left = 386.0
-offset_top = 167.0
-offset_right = 782.0
-offset_bottom = 367.0
-theme_override_fonts/font = ExtResource("2_7xjdv")
-theme_override_font_sizes/font_size = 32
-text = "FRONT ROOM NUMBER 1"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="PopupLayer" type="CanvasLayer" parent="." unique_id=695256803]
 
-[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]
+[node name="Popup" type="PanelContainer" parent="PopupLayer" unique_id=1829488101]
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_qgcay")
+
+[connection signal="pressed" from="World/BackButton" to="." method="_on_back_button_pressed"]
