@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://deq2s0202itdi"]
+
+[ext_resource type="Script" uid="uid://cs1ahp3cqkfro" path="res://scripts/blackjack.gd" id="1_3frkl"]
+[ext_resource type="Texture2D" uid="uid://tg8uwq17ls2" path="res://assets/images/table_jeu.png" id="2_kvb06"]
+
+[node name="Blackjack" type="Control" unique_id=1804769101]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3frkl")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1515353001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kvb06")
+
+[node name="TopBar" type="HBoxContainer" parent="." unique_id=909552792]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.04
+anchor_right = 0.05
+anchor_bottom = 0.04
+offset_right = 1054.4
+offset_bottom = 40.0
+alignment = 1
+
+[node name="BackButton" type="Button" parent="TopBar" unique_id=1158759953]
+layout_mode = 2
+text = "Back"
+
+[node name="StatusLabel" type="Label" parent="TopBar" unique_id=2008982825]
+layout_mode = 2
+text = "Your turn - Hit or Stand"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DealerArea" type="VBoxContainer" parent="." unique_id=1539089881]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.35
+anchor_right = 0.5
+anchor_bottom = 0.35
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DealerLabel" type="Label" parent="DealerArea" unique_id=537797234]
+layout_mode = 2
+text = "Dealer: ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DealerCardBox" type="HBoxContainer" parent="DealerArea" unique_id=1263237905]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayerArea" type="VBoxContainer" parent="." unique_id=730106227]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.65
+anchor_right = 0.5
+anchor_bottom = 0.65
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerLabel" type="Label" parent="PlayerArea" unique_id=2131641857]
+layout_mode = 2
+text = "Player: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerCardBox" type="HBoxContainer" parent="PlayerArea" unique_id=244466444]
+layout_mode = 2
+alignment = 1
+
+[node name="ControlsBar" type="HBoxContainer" parent="." unique_id=617074510]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.945
+anchor_right = 0.5
+anchor_bottom = 0.945
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HitButton" type="Button" parent="ControlsBar" unique_id=1360490023]
+layout_mode = 2
+text = "Hit"
+
+[node name="StandButton" type="Button" parent="ControlsBar" unique_id=1492129171]
+layout_mode = 2
+text = "Stand"
+
+[node name="PlayAgainButton" type="Button" parent="ControlsBar" unique_id=1869503758]
+layout_mode = 2
+text = "Play again"
+
+[connection signal="pressed" from="TopBar/BackButton" to="." method="_on_back_button_pressed"]
