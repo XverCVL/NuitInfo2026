@@ -1,14 +1,8 @@
 [gd_scene format=3 uid="uid://boxb7frssmrnb"]
 
-[ext_resource type="Script" uid="uid://t7m70q0d7q85" path="res://scenes/back_room_1.gd" id="1_1dpan"]
-[ext_resource type="FontFile" uid="uid://d37vtsnysixan" path="res://assets/fonts/Minecraft.ttf" id="2_lnds5"]
-
-[sub_resource type="Gradient" id="Gradient_hvm6s"]
-offsets = PackedFloat32Array(0)
-colors = PackedColorArray(0.7149449, 2.0575897e-06, 5.7756904e-07, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_1dpan"]
-gradient = SubResource("Gradient_hvm6s")
+[ext_resource type="Script" uid="uid://t7m70q0d7q85" path="res://scripts/back_room_1.gd" id="1_1dpan"]
+[ext_resource type="Texture2D" uid="uid://cxb6cvknmxjdc" path="res://assets/images/scene.png" id="2_26m22"]
+[ext_resource type="FontFile" path="res://assets/fonts/Minecraft.ttf" id="2_lnds5"]
 
 [node name="back_room_1" type="Control" unique_id=411936882]
 layout_mode = 3
@@ -24,13 +18,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 27.0
-offset_bottom = 209.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture1D_1dpan")
+texture = ExtResource("2_26m22")
 
-[node name="BackButton" type="Button" parent="." unique_id=1561370313]
+[node name="BackButton" type="Button" parent="." unique_id=1561370313 groups=["destructible", "switchable"]]
 layout_mode = 0
 offset_left = 550.0
 offset_top = 525.0
